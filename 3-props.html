@@ -15,7 +15,7 @@
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
     <script type="text/babel">
-        function Button({variants, children}) {
+        function Button({variants, className,children, ...props}) {
             const buttomVariants= {
                 default: 'bg-gray-500',
                 primary: 'bg-purple-500'
@@ -24,7 +24,10 @@
                 <button className={`
                     px-3 py-2 text-white rounded
                     ${buttomVariants[variants]}
-                    `}>
+                    ${className}
+                    `}
+                   {...props }
+                    >
                     {children}
                 </button>
             )
@@ -35,7 +38,7 @@
         function App(){
             return (
                 <main className="flex gap-2 p-3">
-                    <Button variants='default'>Meu Botão</Button>
+                    <Button variants='default' className="mr-14">Meu Botão</Button>
                     <Button variants='primary'>outro Botão</Button>
                 </main>)
             
